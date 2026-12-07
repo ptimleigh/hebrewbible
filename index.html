@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleph-Bet — Learn the Hebrew Alphabet</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1><span class="he" lang="he" dir="rtl">אב</span> Aleph-Bet</h1>
+  <nav id="tabs" role="tablist">
+    <button role="tab" data-view="learn" aria-selected="true">Learn</button>
+    <button role="tab" data-view="quiz" aria-selected="false">Identify</button>
+    <button role="tab" data-view="write" aria-selected="false">Write</button>
+  </nav>
+</header>
+
+<main>
+  <!-- LEARN -->
+  <section id="view-learn" class="view">
+    <p class="hint">Hebrew reads right-to-left. Tap a letter for details. Colour shows how well you know it (grey = not yet practised).</p>
+    <div id="chart" class="chart" dir="rtl"></div>
+    <div id="detail" class="card detail"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="toolbar">
+      <label>Mode
+        <select id="quiz-mode">
+          <option value="l2n">Letter → Name</option>
+          <option value="n2l">Name → Letter</option>
+          <option value="mix">Mixed</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="quiz-final"> Include final forms</label>
+      <span id="quiz-score" class="score"></span>
+    </div>
+    <div class="card quiz">
+      <div id="quiz-prompt" class="prompt"></div>
+      <div id="quiz-options" class="options"></div>
+      <div id="quiz-feedback" class="feedback" aria-live="polite"></div>
+      <button id="quiz-next" class="primary" hidden>Next ›</button>
+    </div>
+    <p class="hint">Tip: press 1–4 to answer, Enter for next.</p>
+  </section>
+
+  <!-- WRITE -->
+  <section id="view-write" class="view" hidden>
+    <div class="toolbar">
+      <label class="check"><input type="checkbox" id="write-final"> Include final forms</label>
+      <label class="check"><input type="checkbox" id="write-guide" checked> Show guide</label>
+      <span id="write-score" class="score"></span>
+    </div>
+    <div class="card write">
+      <div id="write-prompt" class="write-prompt"></div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <div id="guide" class="guide he" lang="he" aria-hidden="true"></div>
+        <canvas id="pad"></canvas>
+      </div>
+      <div class="row">
+        <button id="w-undo">Undo</button>
+        <button id="w-clear">Clear</button>
+        <button id="w-check" class="primary">Check</button>
+        <button id="w-next">Skip ›</button>
+      </div>
+      <div id="w-result" class="result" hidden>
+        <canvas id="cmp" width="128" height="128"></canvas>
+        <div>
+          <div id="w-msg" class="msg"></div>
+          <div class="legend"><i class="sw ref"></i> model <i class="sw usr"></i> yours <i class="sw both"></i> overlap</div>
+          <button id="w-next2" class="primary">Next letter ›</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">The check is a rough shape comparison — stroke order and direction aren't judged yet. Use it as a guide, not a grade.</p>
+  </section>
+</main>
+
+<footer>
+  <button id="reset" class="link">Reset progress</button>
+</footer>
+<script src="letters.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
